@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title id="page-title">NGINX Hardened Web Server Showcase</title>
+    <!-- Premium Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body class="neutral-active">
+    <header class="app-header">
+      <div class="header-container">
+        <div class="logo-area">
+          <svg class="icon-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <div>
+            <span class="project-eyebrow">FYP Prototype Evaluation</span>
+            <h1 id="main-heading">NGINX Web Server Comparison</h1>
+          </div>
+        </div>
+        <div class="status-badge-container">
+          <div id="status-badge" class="badge">
+            <span class="pulse-dot"></span>
+            <span id="status-text">INITIALIZING...</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <!-- Active Server Showcase Spotlight -->
+      <section class="spotlight-card">
+        <div class="spotlight-content">
+          <h2 class="section-title">Active Server Spotlight</h2>
+          <p id="spotlight-lede" class="lede">
+            Loading active server architecture information...
+          </p>
+          <div class="server-meta-grid">
+            <div class="meta-item">
+              <span class="meta-label">Active Port</span>
+              <span id="diagnostic-port" class="meta-value">--</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Protocol</span>
+              <span id="diagnostic-protocol" class="meta-value">--</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Measured Load Latency</span>
+              <span id="diagnostic-latency" class="meta-value">Measuring...</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Security Profile</span>
+              <span id="diagnostic-security" class="meta-value">--</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Switcher Navigator -->
+      <section class="navigator-card">
+        <h2 class="nav-title">Demonstration Navigation Hub</h2>
+        <p class="nav-subtitle">Switch between the two isolated NGINX servers in real-time to compare their behaviors, response headers, and performance characteristics.</p>
+        
+        <div class="nav-links-grid">
+          <!-- Unikernel Instance Option -->
+          <div class="nav-option" id="nav-opt-unikraft">
+            <div class="nav-option-header">
+              <span class="indicator-glow"></span>
+              <h3>Unikraft Unikernel NGINX</h3>
+            </div>
+            <p>Hardened, stripped-down single-purpose virtual machine (QEMU/KVM).</p>
+            <div class="nav-port-labels">
+              <span>HTTP: 8080</span>
+              <span>HTTPS: 8443</span>
+            </div>
+            <a href="http://127.0.0.1:8080" id="link-unikraft-http" class="btn btn-primary">Connect to Unikernel (HTTP)</a>
+            <a href="https://127.0.0.1:8443" id="link-unikraft-https" class="btn btn-secondary">Connect to Unikernel (HTTPS/TLS)</a>
+          </div>
+
+          <!-- Ubuntu Baseline Option -->
+          <div class="nav-option" id="nav-opt-ubuntu">
+            <div class="nav-option-header">
+              <span class="indicator-glow"></span>
+              <h3>Traditional Ubuntu NGINX</h3>
+            </div>
+            <p>Standard general-purpose OS package running in full WSL2 userspace.</p>
+            <div class="nav-port-labels">
+              <span>HTTP: 8088</span>
+              <span>HTTPS: 8444</span>
+            </div>
+            <a href="http://127.0.0.1:8088" id="link-ubuntu-http" class="btn btn-primary">Connect to Ubuntu Baseline (HTTP)</a>
+            <a href="https://127.0.0.1:8444" id="link-ubuntu-https" class="btn btn-secondary">Connect to Ubuntu Baseline (HTTPS/TLS)</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architectural Comparison Matrix -->
+      <section class="comparison-section">
+        <h2 class="comparison-title">Runtime & Security Comparison Matrix</h2>
+        <p class="comparison-subtitle">An evaluation of system components, overhead, and attack vector surfaces between the experimental unikernel and traditional Linux systems.</p>
+        
+        <div class="comparison-grid">
+          <!-- Unikernel Column -->
+          <div class="comparison-col" id="col-unikernel">
+            <div class="col-header">
+              <svg class="col-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <h3>Unikernel Deployment</h3>
+              <span class="col-sub">Unikraft & NGINX 1.25.3</span>
+            </div>
+            
+            <ul class="compare-features">
+              <li>
+                <strong>Deployment Model</strong>
+                <span>Single Compiled Binary running in QEMU/KVM</span>
+              </li>
+              <li>
+                <strong>Attack Surface Surface</strong>
+                <span>Extremely Minimal (No SSH, No `/bin/sh`, No shells)</span>
+              </li>
+              <li>
+                <strong>Operating System Core</strong>
+                <span>Minimal libOS linked into server application</span>
+              </li>
+              <li>
+                <strong>Total Root File Size</strong>
+                <span>~15.4 MB (Includes TLS certifications & config)</span>
+              </li>
+              <li>
+                <strong>Required VM Memory</strong>
+                <span>128 MB (Configured VM memory pool)</span>
+              </li>
+              <li>
+                <strong>Cold Boot Latency</strong>
+                <span>&lt; 50 Milliseconds</span>
+              </li>
+              <li>
+                <strong>Rate Limiting Support</strong>
+                <span>Fully Configured (HTTP Burst rate limit of 20r/s)</span>
+              </li>
+              <li>
+                <strong>Writable File Path</strong>
+                <span>Read-Only mounts (No user runtime modification)</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Traditional Ubuntu Column -->
+          <div class="comparison-col" id="col-ubuntu">
+            <div class="col-header">
+              <svg class="col-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+              <h3>Traditional OS Baseline</h3>
+              <span class="col-sub">Ubuntu 22.04 LTS & NGINX 1.24.0</span>
+            </div>
+            
+            <ul class="compare-features">
+              <li>
+                <strong>Deployment Model</strong>
+                <span>Standard Linux Process on Multi-User Operating System</span>
+              </li>
+              <li>
+                <strong>Attack Surface Surface</strong>
+                <span>Exposed (SSH Daemon, system utils, package managers)</span>
+              </li>
+              <li>
+                <strong>Operating System Core</strong>
+                <span>Monolithic Linux Kernel + GNU Userspace runtime</span>
+              </li>
+              <li>
+                <strong>Total Root File Size</strong>
+                <span>&gt; 250 MB (Typical base Ubuntu server image)</span>
+              </li>
+              <li>
+                <strong>Required VM Memory</strong>
+                <span>&gt; 512 MB - 2 GB (Active host kernel and service overhead)</span>
+              </li>
+              <li>
+                <strong>Cold Boot Latency</strong>
+                <span>~ 5 - 15 Seconds</span>
+              </li>
+              <li>
+                <strong>Rate Limiting Support</strong>
+                <span>Configured dynamically on port 8088/8444</span>
+              </li>
+              <li>
+                <strong>Writable File Path</strong>
+                <span>Full System writes allowed (risk of persistent malware)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Client & Diagnostic Logger -->
+      <section class="diagnostic-card">
+        <div class="diag-header">
+          <div class="terminal-dots">
+            <span></span><span></span><span></span>
+          </div>
+          <h4>Live Client Connection Diagnostics</h4>
+        </div>
+        <div class="diag-body">
+          <div class="terminal-line">
+            <span class="term-prompt">visitor@demo:~$</span> <span class="term-cmd">curl -I http://localhost</span>
+          </div>
+          <div class="terminal-output">
+            <p>HTTP/1.1 <span class="text-success">200 OK</span></p>
+            <p>Server: <span id="diag-header-server" class="text-highlight">detecting...</span></p>
+            <p>Content-Type: text/html</p>
+            <p>Connection: keep-alive</p>
+            <p>X-Client-Agent: <span id="diag-header-agent" class="text-muted">reading user-agent...</span></p>
+            <p>X-Render-Time: <span id="diag-header-time" class="text-muted">evaluating...</span></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="footer-container">
+        <p>&copy; 2026 Academic Evaluation Framework. Hardened NGINX Unikraft Prototype.</p>
+        <p class="footer-note">Served dynamically via NGINX. Under evaluation inside Ubuntu on WSL2 using QEMU/KVM.</p>
+      </div>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

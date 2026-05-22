@@ -1,0 +1,5 @@
+.runtime/
+certs/
+
+# Keep benchmark datasets when intentionally collected, but ignore transient tool noise.
+*.log
